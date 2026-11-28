@@ -20,3 +20,8 @@ experiments/runs/
 
 .vscode/
 .env
+
+# báo cáo xuất ra (PDF có thể chứa MSSV)
+docs/report/*.html
+docs/report/*.pdf
+docs/report/mssv*.csv
