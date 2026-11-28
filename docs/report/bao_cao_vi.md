@@ -3,7 +3,7 @@ Báo cáo cuối kỳ (tiếng Việt). Bản gốc; bản tiếng Anh dịch t�
 Mọi con số lấy từ experiments/results/ (lần chạy 2, max_len = 400), có ghi nguồn ngay dưới bảng/đoạn.
 MSSV để trống trong repo (public); chỉ điền vào bản PDF khi xuất.
 Created: 2026-11-29T00:30:00+07:00
-Last Updated: 2026-11-29T00:30:00+07:00
+Last Updated: 2026-11-29T01:20:00+07:00
 -->
 
 <div class="cover" markdown="1">
@@ -753,24 +753,11 @@ Bài học về quy trình: **thiết kế cách đánh giá trước, rồi m�
 | 7. Phương pháp | Baseline Majority, TF-IDF + LR; LSTM, GRU, BiLSTM, GloVe | Mục 3.2, 3.3 |
 | 8. Sản phẩm | Mã nguồn, checkpoint, demo Gradio, dữ liệu mẫu, tài liệu, test | Mục 3, 5 |
 | 9. Đánh giá | Accuracy, F1, ROC-AUC, confusion matrix; chia theo phim; 3 seed; 7 nhóm tình huống | Mục 6.1, 7.1 |
-| 10. Kế hoạch và rủi ro | Phân công, mốc, rủi ro | Phụ lục B |
+| 10. Kế hoạch và rủi ro | Rủi ro và cách xử lý | Phụ lục B |
 
 Bản đầy đủ: `docs/PURPOSE.md`.
 
-### B. Phân công, mốc và rủi ro đã gặp
-
-**Phân công**
-
-| Thành viên | Phần việc chính |
-| :--- | :--- |
-| Phạm Phương Thanh Thư | Chốt quyết định, duyệt PR; 30 câu tự viết; chạy huấn luyện trên Kaggle; phân tích lỗi, giải thích mô hình; README, notebook, báo cáo, slide |
-| Nguyễn Khánh Toàn | [cần bổ sung] |
-| Ngô Hồng Phúc | [cần bổ sung] |
-| Phạm Thị Muội | [cần bổ sung] |
-| Nguyễn Thái Bảo | Dữ liệu: loại trùng, EDA, `DATA.md`, dữ liệu mẫu; baseline Majority và TF-IDF + LR; demo Gradio |
-| Nguyễn Bảo Đại | Mô hình: tokenizer, vocab, `SentimentRNN`, GloVe; vòng huấn luyện; đánh giá, McNemar |
-
-**Rủi ro đã gặp và cách xử lý**
+### B. Rủi ro đã gặp
 
 | Rủi ro | Điều đã xảy ra | Cách xử lý |
 | :--- | :--- | :--- |
@@ -804,7 +791,3 @@ Bản đầy đủ: `docs/PURPOSE.md`.
 | Attention | 2025 | 3 / 6 | 91,18% | 87,63% | 88,10% |
 
 Nguồn: `experiments/results/<mô hình>/seed_*/metrics.json`, `test_metrics.json`.
-
-### D. Sử dụng AI
-
-Nhóm dùng trợ lý AI (Claude) để: soạn nháp code và tài liệu theo kế hoạch nhóm đã duyệt; soạn nháp 30 câu tự viết (nhóm duyệt và sửa nhãn); rà soát số liệu trong tài liệu so với file kết quả; soạn nháp báo cáo này. Mọi quyết định (chia dữ liệu, quy tắc loại trùng, chọn mô hình theo val, chốt `max_len`) do nhóm chốt. Mọi con số được đối chiếu với file trong `experiments/results/`.
