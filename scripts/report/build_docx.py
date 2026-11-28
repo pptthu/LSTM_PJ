@@ -461,6 +461,8 @@ def update_with_word(docx: Path) -> Path:
 
 
 def main() -> None:
+    import sys
+    sys.stdout.reconfigure(encoding="utf-8")  # console Windows không in được tiếng Việt
     ap = argparse.ArgumentParser()
     ap.add_argument("md", type=Path)
     ap.add_argument("--mssv", type=Path, default=None)
