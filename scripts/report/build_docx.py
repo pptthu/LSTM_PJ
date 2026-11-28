@@ -156,7 +156,8 @@ class Builder:
         cap.font.color.rgb = RGBColor(0x26, 0x26, 0x26)
         set_fonts(cap.element, FONT)
         cap.paragraph_format.alignment = WD_ALIGN_PARAGRAPH.CENTER
-        cap.paragraph_format.space_after = Pt(10)
+        cap.paragraph_format.space_after = Pt(12)
+        cap.paragraph_format.space_before = Pt(4)
         for name in ("List Bullet", "List Bullet 2"):
             st[name].font.name = FONT
             st[name].paragraph_format.space_after = Pt(3)
@@ -244,7 +245,7 @@ class Builder:
                     shade(cell, "D9E2F3")
         trpr = t.rows[0]._tr.get_or_add_trPr()
         th = OxmlElement("w:tblHeader"); th.set(qn("w:val"), "true"); trpr.append(th)
-        self.doc.add_paragraph().paragraph_format.space_after = Pt(2)
+        # không chèn đoạn trống: chú thích bảng nằm ngay dưới bảng
         return t
 
     def image(self, rel: str):
@@ -360,15 +361,11 @@ def build(md_path: Path, out: Path, mssv: Path | None) -> None:
         B.table(cover_rows, font_size=11)
     i += 1
 
-    # ---- phần đầu: mục lục + danh mục hình ----
+    # ---- phần đầu: mục lục ----
     front = doc.add_section(WD_SECTION.NEW_PAGE)
     p = B.para("MỤC LỤC", align=WD_ALIGN_PARAGRAPH.CENTER, size=16, bold=True, after=12)
     p.runs[0].font.color.rgb = NAVY
-    add_field(doc.add_paragraph(), 'TOC \\o "1-2" \\h \\z \\u', "Bấm chuột phải → Update Field (hoặc F9) để cập nhật mục lục.")
-    p = B.para("DANH MỤC HÌNH", align=WD_ALIGN_PARAGRAPH.CENTER, size=16, bold=True, after=12)
-    p.paragraph_format.page_break_before = True
-    p.runs[0].font.color.rgb = NAVY
-    add_field(doc.add_paragraph(), 'TOC \\h \\z \\t "Caption,1"', "Bấm chuột phải → Update Field (hoặc F9) để cập nhật danh mục hình.")
+    add_field(doc.add_paragraph(), 'TOC \\o "1-3" \\h \\z \\u', "Bấm chuột phải → Update Field (hoặc F9) để cập nhật mục lục.")
 
     body = doc.add_section(WD_SECTION.NEW_PAGE)
     B.setup_sections(doc.sections[0], front, body)
@@ -400,6 +397,8 @@ def build(md_path: Path, out: Path, mssv: Path | None) -> None:
         elif s.startswith("## "):
             B.heading(s[3:], 1, page_break=not first_h1)
             first_h1 = False
+        elif s.startswith("#### "):
+            B.heading(s[5:], 3)
         elif s.startswith("### "):
             B.heading(s[4:], 2)
         elif s.startswith("|"):
@@ -411,10 +410,8 @@ def build(md_path: Path, out: Path, mssv: Path | None) -> None:
             continue
         elif m := re.match(r"!\[[^\]]*\]\(([^)]+)\)", s):
             B.image(m.group(1))
-        elif m := re.match(r"^\*(Hình [^*]+)\*\s*(.*)$", s):
+        elif m := re.match(r"^\*([^*].*[^*])\*$", s):  # cả dòng in nghiêng = chú thích bảng/hình
             B.para(m.group(1), style="Caption")
-            if m.group(2):
-                B.para(m.group(2))
         elif m := re.match(r"^(\s*)[-*] (.*)$", line):
             B.bullet(m.group(2), 1 if len(m.group(1)) >= 2 else 0)
         elif m := re.match(r"^(\s*)(\d+\.) (.*)$", line):
