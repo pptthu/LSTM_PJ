@@ -13,3 +13,6 @@ pytest
 datasets
 # Chỉ cần khi làm mở rộng E3 (DistilBERT):
 # transformers
+# Chỉ cần để dựng báo cáo Word (scripts/report/build_docx.py):
+# python-docx
+# pywin32   # Windows, cập nhật mục lục + xuất PDF qua Word/WPS

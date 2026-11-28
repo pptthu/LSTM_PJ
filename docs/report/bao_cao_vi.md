@@ -3,7 +3,7 @@ Báo cáo cuối kỳ (tiếng Việt). Bản gốc; bản tiếng Anh dịch t�
 Mọi con số lấy từ experiments/results/ (lần chạy 2, max_len = 400), có ghi nguồn ngay dưới bảng/đoạn.
 MSSV để trống trong repo (public); chỉ điền vào bản PDF khi xuất.
 Created: 2026-11-29T00:30:00+07:00
-Last Updated: 2026-11-29T01:20:00+07:00
+Last Updated: 2026-11-29T02:00:00+07:00
 -->
 
 <div class="cover" markdown="1">
@@ -192,7 +192,15 @@ EDA chạy trên dữ liệu **đã loại trùng**, thống kê riêng từng t
 
 **Phủ định:** 89,5% review train có ít nhất một dấu hiệu phủ định (`not`, `no`, `never`, `n't`…). Tỷ lệ này là 93,6% ở lớp negative và 85,4% ở lớp positive. Vì phủ định có mặt ở gần như mọi review, mô hình không thể chỉ dựa vào sự có mặt của "not". Mô hình phải hiểu phủ định đổi nghĩa từ đi sau nó ("not good" khác "not bad").
 
+![Tỷ lệ review có phủ định](../../experiments/plots/eda/eda_negation_share.png)
+
+*Hình 2.2. Tỷ lệ review có ít nhất một dấu hiệu phủ định, theo tập và nhãn.*
+
 **Từ phổ biến (đã bỏ stopword, train):** lớp negative dùng `bad` 6.406 lần; lớp positive nổi bật với `great` 5.697, `best` 3.828, `love` 3.707. Từ `good` xuất hiện nhiều ở cả hai lớp (6.461 và 6.725 lần) vì hay đi với phủ định hoặc so sánh.
+
+![Từ phổ biến theo nhãn](../../experiments/plots/eda/eda_top_words.png)
+
+*Hình 2.3. Từ phổ biến nhất của từng nhãn (gộp train + val + test, đã bỏ stopword). "movie", "film", "good" đứng đầu ở cả hai nhãn, nên đếm từ đơn lẻ không đủ để phân loại.*
 
 Nguồn: `experiments/results/eda/` (`eda_lengths.csv`, `eda_ratings.csv`, `eda_negation.csv`, `eda_top_words_content.csv`); hình ở `experiments/plots/eda/`.
 
@@ -436,7 +444,11 @@ Mỗi epoch ghi train/val loss, train/val accuracy, val F1, chuẩn gradient tru
 
 ![Learning curve của GRU](../../experiments/plots/training/gru_curves.png)
 
-*Hình 6.1. Learning curve của GRU, 3 seed chồng lên nhau.*
+*Hình 6.1. Learning curve của GRU, 3 seed chồng lên nhau. Ngôi sao đánh dấu epoch có val accuracy cao nhất.*
+
+![Learning curve của LSTM](../../experiments/plots/training/lstm_curves.png)
+
+*Hình 6.2. Learning curve của LSTM. Val loss tăng lại từ khoảng epoch 7–8 trong khi train loss vẫn giảm: dấu hiệu overfit. Các seed tốt nhất ở epoch khác nhau (7 và 11).*
 
 Nhận xét trên 18 lần chạy (6 mô hình × 3 seed):
 
@@ -455,6 +467,10 @@ Review dài và có đuôi dài (mục 2.4), nên nhóm chạy thử trước đ
 | 250 | 38,6% | 83,74% | 10 | 138,7 |
 | **400** | 18,7% | **86,01%** | 7 | 128,5 |
 | 600 | 7,9% | 86,29% | 9 | 191,5 |
+
+![Chốt max_len](../../experiments/plots/report/maxlen_pilot.png)
+
+*Hình 6.3. Val accuracy của LSTM theo `max_len` trong bước pilot.*
 
 600 chỉ hơn 400 là 0,28 điểm (dưới 0,5) nên nhóm **chốt 400**. Nguồn: `experiments/results/pilot_decision.json`, `pilot_maxlen.csv`, `data_prep/truncation_by_maxlen.json`.
 
@@ -501,6 +517,10 @@ Test IMDb 25.000 review. Mô hình RNN: mean ± std của 3 seed.
 
 Nguồn: `experiments/results/comparison_val.csv`, `comparison_test.csv`, `<mô hình>/test_summary.json`. Kết quả theo từng seed ở Phụ lục C.
 
+![So sánh test accuracy](../../experiments/plots/report/model_comparison_test.png)
+
+*Hình 6.4. Test accuracy của các mô hình (mean ± std 3 seed; baseline chạy một lần). Majority (50%) không vẽ. Vẽ bằng `scripts/report/make_figures.py`.*
+
 **GRU được chọn vì có mean val accuracy cao nhất** (88,27%). BiLSTM + attention chỉ kém 0,01 điểm trên val và hơn 0,12 điểm trên test; cả hai chênh lệch đều nhỏ hơn độ lệch giữa các seed, nên thực chất hai mô hình ngang nhau. Nhóm giữ GRU theo quy tắc chọn trên val và không đổi lựa chọn sau khi xem test.
 
 ### 6.5 So sánh từng thay đổi
@@ -537,7 +557,11 @@ Hai chiều lỗi của cả hai mô hình gần cân bằng, nên không có l�
 
 ![Confusion matrix GRU](../../experiments/plots/eval/gru_seed_123_test_cm.png)
 
-*Hình 6.2. Confusion matrix của GRU seed 123 trên test.*
+*Hình 6.5. Confusion matrix của GRU seed 123 trên test.*
+
+![ROC GRU](../../experiments/plots/eval/gru_seed_123_test_roc.png)
+
+*Hình 6.6. Đường ROC của GRU seed 123 trên test (AUC = 0,9487).*
 
 **Kiểm định McNemar** (GRU seed 123 so với TF-IDF + LR, 25.000 review test):
 
@@ -660,6 +684,10 @@ Chỉ cần bỏ 5 từ quan trọng nhất là 39,3% dự đoán bị đổi nh
 
 *Hình 7.2. Deletion test: bỏ từ quan trọng theo occlusion so với bỏ từ ngẫu nhiên.*
 
+![Occlusion trên một lỗi phủ định](../../experiments/plots/explain/occlusion_sample_wrong_test_neg_5453.png)
+
+*Hình 7.3. Occlusion trên review `test_neg_5453` (nhãn negative, mô hình đoán positive 99,6%). Kết luận "not very satisfying" ở cuối bài: mô hình dựa gần như hoàn toàn vào "satisfying" và bỏ qua "not".*
+
 **Các từ mô hình dựa vào nhiều nhất** (trung bình trên validation, `experiments/results/explain/top_tokens_val.csv`):
 
 - Đẩy về positive: awesome, gorgeous, compelling, enjoyable, powerful, satisfying; và các con số **"7", "8"**.
@@ -679,7 +707,7 @@ Nguồn: `experiments/results/explain/summary.json`; hình tô màu từng ví d
 
 ![Occlusion trên câu khen chê lẫn lộn](../../experiments/plots/explain/occlusion_hand_mixed_20.png)
 
-*Hình 7.3. Occlusion trên một câu khen chê lẫn lộn tự viết: lời khen ở nửa đầu áp đảo phần chê sau "but".*
+*Hình 7.4. Occlusion trên một câu khen chê lẫn lộn tự viết: lời khen ở nửa đầu áp đảo phần chê sau "but".*
 
 ### 7.5 Hướng xử lý cho từng nhóm lỗi
 
