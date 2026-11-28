@@ -472,8 +472,9 @@ def main() -> None:
     print(f"DOCX: {out}")
     if args.update:
         pdf = update_with_word(out)
-        print(f"Đã cập nhật mục lục trong {out}" + (f"
-PDF:  {pdf}" if pdf else ""))
+        print(f"Đã cập nhật mục lục trong {out}")
+        if pdf:
+            print(f"PDF:  {pdf}")
 
 
 if __name__ == "__main__":
