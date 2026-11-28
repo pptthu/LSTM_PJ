@@ -6,7 +6,7 @@
 - **Detailed Plan**: §1 Quy tắc; §2 Chỉ mục; §3 Bảng kết quả.
 - **References**: [EXPERIMENT_TEMPLATE.md](EXPERIMENT_TEMPLATE.md), [../MODELS.md](../MODELS.md), [../PURPOSE.md](../PURPOSE.md) §6–§7.
 - **Created**: 2026-11-05T11:21:04+07:00
-- **Last Updated**: 2026-11-26T09:00:00+07:00
+- **Last Updated**: 2026-11-28T23:56:16+07:00
 
 ---
 
@@ -73,4 +73,4 @@ GRU seed 42 với `max_len` = 400, cắt `post` (mô hình chính): val acc 0,88
 
 ### 3.3 Lần chạy 1 (không dùng)
 
-Lần chạy đầu (26/11, 04:11) dùng `max_len` = 250 mặc định vì bước D5 khi đó chỉ chạy 1 cấu hình, chưa chốt `max_len` như plan. Kết quả: mô hình tốt nhất BiLSTM + attention test 86,58%. Nhóm chạy lại toàn bộ D5–D8 theo đúng plan; bảng trên là lần chạy 2.
+Lần chạy đầu (26/11, 04:11) dùng `max_len` = 250 mặc định vì bước D5 khi đó chỉ chạy 1 cấu hình, chưa chốt `max_len` như plan. Kết quả: mô hình tốt nhất BiLSTM + attention test 86,58% (`experiments/results/run1_maxlen250/comparison_val.csv`, `comparison_test.csv`). Nhóm chạy lại toàn bộ D5–D8 theo đúng plan; bảng trên là lần chạy 2.

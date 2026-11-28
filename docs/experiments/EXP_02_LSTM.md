@@ -6,7 +6,7 @@
 - **Detailed Plan**: Header; Objective; Single variable; Setup; Results; Analysis; Reproduce; Links.
 - **References**: `configs/lstm.yaml`, `src/models/rnn.py`, `src/train.py`, `experiments/results/lstm/`.
 - **Created**: 2026-11-26
-- **Last Updated**: 2026-11-26
+- **Last Updated**: 2026-11-28T23:56:16+07:00
 
 ---
 
@@ -54,7 +54,7 @@ Nguồn: `experiments/results/lstm/summary.json`, `test_summary.json`, `seed_*/h
 
 ## Analysis / interpretation
 
-- **M1 đạt** (86,48% ≥ 85%). Lần chạy 1 với `max_len` = 250 chỉ được 84,92%, không đạt — `max_len` quyết định việc đạt hay trượt.
+- **M1 đạt** (86,48% ≥ 85%). Lần chạy 1 với `max_len` = 250 chỉ được 84,92% (`experiments/results/run1_maxlen250/comparison_test.csv`), không đạt — `max_len` quyết định việc đạt hay trượt.
 - LSTM **kém TF-IDF + LR khoảng 3,5 điểm**. TF-IDF đọc toàn bộ review; LSTM chỉ thấy 400 token và phải tự học nghĩa từ với 22 nghìn review.
 - **Overfit rõ:** train acc tại epoch tốt nhất ~94%, cao hơn val ~8 điểm; sau đó val loss tăng (0,44 ± 0,07, độ lệch giữa seed lớn nhất trong 6 mô hình).
 - **Hội tụ chậm và không đều:** seed 42 tốt nhất ở epoch 7, hai seed còn lại ở epoch 11. LSTM 1 chiều với hidden cuối phải "nhớ" thông tin qua 400 bước.

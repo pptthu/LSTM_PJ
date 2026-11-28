@@ -6,7 +6,7 @@
 - **Detailed Plan**: Header; Objective; Single variable; Setup; Results; Analysis; Reproduce; Links.
 - **References**: `configs/bilstm_glove_frozen.yaml`, `configs/bilstm_glove_ft.yaml`, `src/models/glove.py`, [../DATA.md](../DATA.md) §6.
 - **Created**: 2026-11-26
-- **Last Updated**: 2026-11-26
+- **Last Updated**: 2026-11-28T23:56:16+07:00
 
 ---
 
@@ -31,7 +31,7 @@
 
 ## Setup
 
-- **GloVe:** `glove.6B.100d.txt` (Pennington et al., 2014), lọc theo vocab 25.000 từ → ma trận `data/processed/glove_100d_vocab.npy`. **Tỷ lệ phủ vocab: 98,72%**; từ không có trong GloVe khởi tạo ngẫu nhiên.
+- **GloVe:** `glove.6B.100d.txt` (Pennington et al., 2014), lọc theo vocab 25.000 từ → ma trận `data/processed/glove_100d_vocab.npy`. **Tỷ lệ phủ vocab: 98,72%** (`experiments/results/data_prep/glove_coverage.json`); từ không có trong GloVe khởi tạo ngẫu nhiên.
 - **M4a:** embedding đóng băng → chỉ train 235.777 tham số (8,6% của 2.735.777).
 - **M4b:** embedding train tiếp với cùng lr 1e-3.
 
