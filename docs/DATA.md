@@ -6,7 +6,7 @@
 - **Detailed Plan**: §1 Nguồn; §2 Cấu trúc file; §3 Giao thức split; §4 Trùng lặp & rò rỉ; §5 EDA; §6 Vocab & GloVe; §7 Dữ liệu mẫu; §8 Dữ liệu ngoài miền; §9 Hạn chế.
 - **References**: [PURPOSE.md](PURPOSE.md) §5, §9; [phases/DATA_PREP.md](phases/DATA_PREP.md).
 - **Created**: 2026-11-05T11:21:04+07:00
-- **Last Updated**: 2026-11-24T15:37:09+07:00
+- **Last Updated**: 2026-11-28T23:56:16+07:00
 
 ---
 
@@ -213,7 +213,7 @@ Hình còn lại: `eda_label_distribution.png`, `eda_length_hist.png`, `eda_leng
 - **Vocab:** xây từ train; `<pad>=0`, `<unk>=1`. Lưu `vocab.json` cạnh checkpoint (xem [MODELS.md](MODELS.md) §3). Ngưỡng `min_freq` / `max_size`: TBD, ghi vào `configs/`.
 - **GloVe:** `glove.6B.zip` (Wikipedia 2014 + Gigaword 5, 400k từ) — <https://nlp.stanford.edu/projects/glove/>, giấy phép ODC-PDDL. Chỉ dùng `glove.6B.100d.txt`, để ở `data/glove/`.
 - Lọc GloVe theo vocab, lưu ma trận `data/processed/glove_100d_vocab.npy` (không commit). Từ không có trong GloVe khởi tạo ngẫu nhiên.
-- Tỷ lệ phủ vocab: TBD (đo bằng code).
+- Tỷ lệ phủ vocab: **98,72%** (vocab 25.000 từ; `experiments/results/data_prep/glove_coverage.json`).
 
 ## 7. Dữ liệu mẫu
 

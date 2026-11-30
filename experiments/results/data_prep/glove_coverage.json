@@ -1,0 +1,8 @@
+{
+ "vocab_size": 25000,
+ "glove_coverage": 0.9872,
+ "glove_file": "glove.6B.100d.txt",
+ "time": "2026-11-25 23:59:48",
+ "source": "Kaggle kernel lstm-pj-d1-d8 Version 2, stages.json (dòng log: 'vocab 25000 glove coverage 0.9872')",
+ "how": "src/models/glove.py: số từ trong vocab tìm thấy trong GloVe / số từ trong vocab"
+}

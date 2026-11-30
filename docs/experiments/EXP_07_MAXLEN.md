@@ -6,7 +6,7 @@
 - **Detailed Plan**: Header; Objective; Single variable; Setup; Results; Analysis; Reproduce; Links.
 - **References**: `experiments/results/pilot_maxlen.csv`, `pilot_decision.json`, `maxlen_comparison.csv`, `src/data/dataset.py` (`truncate_tokens`).
 - **Created**: 2026-11-26
-- **Last Updated**: 2026-11-26
+- **Last Updated**: 2026-11-28T23:56:16+07:00
 
 ---
 
@@ -45,6 +45,8 @@
 | **400** | 18,7% | **0,8601** | 7 | 128,5 |
 | 600 | 7,9% | 0,8629 | 9 | 191,5 |
 
+Nguồn: `experiments/results/pilot_maxlen.csv`; cột "% train bị cắt": `experiments/results/data_prep/truncation_by_maxlen.json`.
+
 → 600 chỉ hơn 400 là 0,28 điểm (< 0,5) nên **chốt 400**. Epoch tốt nhất đều dưới trần 20 epoch, giữ nguyên trần và patience 3.
 
 **Mở rộng A (D7) — GRU, seed 42, val:**
@@ -67,6 +69,8 @@
 | BiLSTM + GloVe đóng băng | 86,21% | 87,87% | +1,66 |
 | BiLSTM + GloVe fine-tune | 84,78% | 86,72% | +1,94 |
 | BiLSTM + attention | 86,58% | 88,28% | +1,70 |
+
+Nguồn: cột 250 — `experiments/results/run1_maxlen250/comparison_test.csv` (chép từ output Kaggle lần chạy 1); cột 400 — `experiments/results/comparison_test.csv`.
 
 ## Analysis / interpretation
 

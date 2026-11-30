@@ -1,0 +1,13 @@
+run,exp,seed,max_len,n_mixed,n_correct
+run1_maxlen250,gru,42,250,5,2
+run1_maxlen250,gru,123,250,5,3
+run1_maxlen250,gru,2025,250,5,1
+run1_maxlen250,bilstm_attention,42,250,5,3
+run1_maxlen250,bilstm_attention,123,250,5,2
+run1_maxlen250,bilstm_attention,2025,250,5,2
+run2_main,gru,42,400,5,2
+run2_main,gru,123,400,5,1
+run2_main,gru,2025,400,5,2
+run2_main,bilstm_attention,42,400,5,1
+run2_main,bilstm_attention,123,400,5,1
+run2_main,bilstm_attention,2025,400,5,2

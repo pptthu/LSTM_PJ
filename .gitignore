@@ -20,3 +20,12 @@ experiments/runs/
 
 .vscode/
 .env
+
+# báo cáo xuất ra (PDF có thể chứa MSSV)
+docs/report/*.html
+docs/report/*.docx
+docs/report/*.pdf
+docs/report/mssv*.csv
+
+# file tạm của Gradio khi chạy demo
+.gradio/

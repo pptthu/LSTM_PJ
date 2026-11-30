@@ -6,7 +6,7 @@
 - **Detailed Plan**: Header; Objective; Single variable; Setup; Results; Analysis; Reproduce; Links.
 - **References**: `configs/bilstm_attention.yaml`, `src/models/rnn.py`, `experiments/results/bilstm_attention/`.
 - **Created**: 2026-11-26
-- **Last Updated**: 2026-11-26
+- **Last Updated**: 2026-11-28T23:56:16+07:00
 
 ---
 
@@ -51,7 +51,7 @@ Như [EXP_04](EXP_04_BILSTM.md). Thêm một lớp tính điểm cho mỗi outpu
 - **Attention là thay đổi có lợi nhất trên BiLSTM:** +1,97 điểm val, +1,75 điểm test so với hidden cuối; ROC-AUC và val loss tại điểm tốt nhất (0,291) tốt nhất trong 6 mô hình.
 - **Hội tụ nhanh** (epoch tốt nhất 3–4) vì gradient đi thẳng tới token quan trọng, không phải truyền ngược qua 400 bước.
 - **Ngang GRU:** val thấp hơn GRU 0,01 điểm, test cao hơn 0,12 điểm — đều nhỏ hơn độ lệch giữa các seed. Nhóm chọn mô hình **theo val** nên chọn GRU; không đổi lựa chọn sau khi xem test.
-- Trên 30 câu tự viết (lần chạy 1, `max_len` 250), attention đoán đúng 3/5 câu "vừa khen vừa chê", GRU lần chạy 2 chỉ 1/5 — gợi ý attention xử lý đổi giọng tốt hơn, nhưng mẫu quá nhỏ để kết luận.
+- **5 câu tự viết "vừa khen vừa chê":** không thấy attention tốt hơn GRU. Cùng lần chạy 2 (`max_len` 400), attention đúng 1 / 1 / 2 câu (seed 42 / 123 / 2025), GRU đúng 2 / 1 / 2 câu; ở lần chạy 1 (`max_len` 250) attention 3 / 2 / 2, GRU 2 / 3 / 1. Bản ghi trước so attention lần chạy 1 với GRU lần chạy 2 nên không công bằng; đã sửa 28/11. Nguồn: `experiments/results/error_analysis/handwritten_mixed_by_checkpoint.csv`.
 
 ## Reproduce
 
