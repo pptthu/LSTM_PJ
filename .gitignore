@@ -26,3 +26,6 @@ docs/report/*.html
 docs/report/*.docx
 docs/report/*.pdf
 docs/report/mssv*.csv
+
+# file tạm của Gradio khi chạy demo
+.gradio/
